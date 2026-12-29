@@ -1,0 +1,24 @@
+node_modules/
+.firebase/
+__pycache__/
+*.log
+.venv/
+# rahasia
+.env*
+kunci*
+rahasia.h
+*.pem
+# data pribadi tim (nama anggota) dan naskah lomba
+paper/
+presentasi/
+# hasil uji, render mentah, dan model besar
+qa/
+server/model/
+assets-src/*
+!assets-src/suasana/
+assets-src/suasana/*
+!assets-src/suasana/motif/
+# sumber pihak ketiga (buku dan halaman yang diunduh)
+jamu/sumber/
+jamu/potong/
+etno/raw/

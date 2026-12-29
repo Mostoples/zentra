@@ -1,0 +1,13 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><script src="/assets/sisip.js"></script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Tara, teman ZENTRA</title><meta name="description" content="Simulator pendamping suara ZENTRA untuk jam ESP32-C6: bicara, didengarkan, dan mendapat saran sehat dalam bahasa Indonesia."><meta name="theme-color" content="#12222b"><link rel="icon" href="/assets/mark.svg"><link rel="stylesheet" href="/assets/site.css"><link rel="stylesheet" href="/teman/teman.css"><link rel="stylesheet" href="/assets/sisip.css"></head><body>
+<header class="top"><a class="logo" href="/">ZENTRA</a><nav><a href="/app/">Aplikasi</a><a href="/budaya/">Budaya</a></nav></header>
+<main>
+<section class="jamx"><h1>Bicara dengan Tara</h1><p class="sub">Ketuk jamnya, lalu bicara seperti biasa.</p>
+<div class="alat"><i class="tali a"></i><i class="tali b"></i><div class="cas"><button id="lcd" aria-label="Layar jam. Ketuk untuk mulai, menyela, atau mengakhiri"><canvas width="720" height="840"></canvas></button></div></div>
+<p class="sn tidur" id="st" role="status">Jam beristirahat</p><button class="pill dark" id="ak">Mulai bicara</button><p class="fine" id="prv"></p></section>
+<section class="obr"><div class="oh"><h2>Percakapan</h2><span id="md"></span></div><div id="log" role="log" aria-live="polite" aria-label="Isi percakapan" tabindex="0"><p id="kosong">Belum ada percakapan. Mulai dengan suara, atau pilih contoh di bawah.</p></div>
+<div id="ctoh"><button>Bagaimana kondisiku hari ini?</button><button>Aku susah tidur</button><button>Aku cemas soal ujian</button></div>
+<form id="kt"><label class="vh" for="tx">Tulis pesan</label><input id="tx" class="in" maxlength="300" autocomplete="off" placeholder="Atau ketik di sini"><button class="pill dark">Kirim</button></form><p class="fine bantu">Butuh bantuan segera? <a href="tel:119">119</a> darurat dan dukungan jiwa (ekstensi 8), <a href="tel:129">SAPA 129</a> kekerasan.</p><p class="fine" id="wk"></p></section>
+<section class="atur"><h2>Sensor simulasi</h2><p class="fine" id="gd"></p><div id="gs"></div><div class="f"><label for="bd"><span>Budaya di layar</span></label><select id="bd" class="in"></select></div>
+<div class="f" id="tlx"><label for="tl"><span>Telinga Tara</span></label><select id="tl" class="in"><option value="mini">Tara Mini, di perangkat ini</option><option value="peramban">Pengenal peramban, kalimat bebas</option></select></div>
+<h2>Batasnya</h2><p class="fine">Tara adalah program komputer, bukan dokter. Dalam keadaan darurat hubungi 119. Untuk dukungan jiwa, hubungi 119 ekstensi 8. Untuk kekerasan, hubungi SAPA 129.</p></section>
+</main><script type="module" src="/js/bicara.js"></script></body></html>

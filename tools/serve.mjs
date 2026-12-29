@@ -1,0 +1,3 @@
+import http from 'http';import fs from 'fs';import path from 'path';
+const T={html:'text/html;charset=utf-8',js:'text/javascript',css:'text/css',svg:'image/svg+xml',png:'image/png',jpg:'image/jpeg',webp:'image/webp',glb:'model/gltf-binary',woff2:'font/woff2',mp4:'video/mp4',pdf:'application/pdf',json:'application/json'};
+http.createServer((q,r)=>{let p=path.join('public',decodeURIComponent(q.url.split('?')[0]));if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');if(!fs.existsSync(p)){r.writeHead(404);return r.end()}r.writeHead(200,{'content-type':T[p.split('.').pop()]||'application/octet-stream','cache-control':'no-store'});fs.createReadStream(p).pipe(r)}).listen(5055);

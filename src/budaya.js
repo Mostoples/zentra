@@ -1,0 +1,17 @@
+import { ETNO, byId, tileURL, getEtno, setEtno, applyEtno } from './motif.js'; import { PETUAH, MAKNA } from './laku.js'; import { suasana, LOK, CIRI } from './suasana.js';
+const $ = s => document.querySelector(s), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const CAT = { '': 'Semua', filosofi: 'Filosofi', gerak: 'Gerak', pangan_herbal: 'Pangan dan herbal', bunyi: 'Bunyi', rehat_rawat: 'Rehat dan ritus', napas_tenang: 'Hening', komunitas: 'Kebersamaan', wastra_ragam_hias: 'Kain dan ragam hias', alam_ruang: 'Alam dan ruang' };
+const P = new URLSearchParams(location.search); let et = byId(P.get('b') || getEtno()).id, cat = '', lim = 30; const DB = {};
+const load = id => DB[id] ||= fetch(`/data/${id}.json`).then(r => { if (!r.ok) throw r.status; return r.json(); }).then(a => a.map(e => ({ ...e, b: id, k: (e.n + ' ' + e.d + ' ' + e.f).toLowerCase() })));
+$('#ets').innerHTML = ETNO.map(e => `<button data-e="${e.id}"><i style="background-image:${tileURL(e.id)}"></i>${e.n}</button>`).join('');
+$('#cat').innerHTML = Object.entries(CAT).map(([k, v]) => `<button data-c="${k}">${v}</button>`).join('');
+let run = 0; async function draw() {
+  const me = ++run, all = $('#all').checked, q = $('#q').value.trim().toLowerCase(), e = byId(et); applyEtno(et); suasana(et); $('.band p').innerHTML = `${LOK[et][0]}, ${LOK[et][1]}<small>${CIRI[et][0]}. Ilustrasi 3D buatan tim.</small>`; $('#nm').textContent = e.n; $('#pq').textContent = PETUAH[et].t; $('#mt').textContent = `${PETUAH[et].a} Di jam ZENTRA, budaya ini tampil lewat ${e.k.toLowerCase()} motif ${e.m}, ${MAKNA[et]}`;
+  document.querySelectorAll('[data-e]').forEach(b => b.setAttribute('aria-pressed', b.dataset.e === et)); document.querySelectorAll('[data-c]').forEach(b => b.setAttribute('aria-pressed', b.dataset.c === cat));
+  let L; try { L = (await Promise.all((all ? ETNO.map(x => x.id) : [et]).map(load))).flat(); } catch { if (me === run) $('#cnt').textContent = 'Data belum bisa dimuat. Periksa koneksi lalu muat ulang halaman.'; return; } if (me !== run) return;
+  const w = q.split(/\s+/).filter(Boolean); L = L.filter(x => (!cat || x.c === cat) && w.every(t => x.k.includes(t))); if (q) L.sort((a, b) => b.n.toLowerCase().includes(q) - a.n.toLowerCase().includes(q));
+  $('#cnt').textContent = `${L.length.toLocaleString('id-ID')} unsur budaya${all ? ' dari 13 budaya' : ' ' + e.n}`; $('#more').hidden = L.length <= lim;
+  $('#ls').innerHTML = L.length ? L.slice(0, lim).map(x => `<article><div><h2>${esc(x.n)}</h2><small>${CAT[x.c]}${all ? ' · ' + byId(x.b).n : ''}</small></div><div><p>${esc(x.d)}</p>${x.f ? `<p class="fl">${esc(x.f)}</p>` : ''}${x.w ? `<p class="wn">Catatan: ${esc(x.w[0].toUpperCase() + x.w.slice(1))}</p>` : ''}<details><summary>Sumber</summary><q>${esc(x.q)}</q>${x.s.map(s => `<a href="${esc(s[1])}" target="_blank" rel="noopener">${esc(s[0])}</a>`).join(', ')}</details></div></article>`).join('') : '<p class="no">Tidak ada yang cocok. Coba kata lain, atau centang Semua budaya.</p>';
+}
+document.addEventListener('click', e => { const b = e.target.closest('[data-e],[data-c]'); if (!b) return; if (b.dataset.e) { et = b.dataset.e; setEtno(et); history.replaceState(0, '', '?b=' + et); $('#all').checked = false; } else cat = b.dataset.c; lim = 30; draw(); });
+let tm; $('#q').oninput = () => { clearTimeout(tm); tm = setTimeout(() => { lim = 30; draw(); }, 160); }; $('#all').onchange = () => { lim = 30; draw(); }; $('#more').onclick = () => { lim += 30; draw(); }; draw();

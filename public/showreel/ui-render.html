@@ -1,0 +1,41 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><link rel="stylesheet" href="/assets/site.css"><style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0b1216;color:#fff}#pg{position:absolute;inset:0;overflow:hidden;background:radial-gradient(60% 90% at 68% 46%,color-mix(in srgb,var(--et) 92%,#fff 6%),color-mix(in srgb,var(--et) 42%,#0b1216) 58%,color-mix(in srgb,var(--et) 16%,#0b1216))}
+#hps{position:absolute;inset:0;perspective:2300px}#kn{position:absolute;inset:-300px;background:var(--etp) center/300px;opacity:.34;mix-blend-mode:soft-light;-webkit-mask:radial-gradient(60% 60% at 60% 50%,#000,transparent);mask:radial-gradient(60% 60% at 60% 50%,#000,transparent)}
+.ph{position:absolute;left:50%;top:50%;width:390px;height:844px;margin:-422px 0 0 -195px;border-radius:56px;background:#05090b;box-shadow:0 0 0 11px #0a0f12,0 0 0 13px #59646a,0 0 0 14px #1b2226,0 70px 110px -10px rgba(0,0,0,.6);transform-style:flat;opacity:0;backface-visibility:hidden}.ph iframe{width:390px;height:844px;border:0;border-radius:46px;clip-path:inset(0 round 46px);display:block;background:#12222b}
+.tk{position:absolute;left:130px;top:50%;width:820px;transform:translateY(-50%);opacity:0}.tk h1{font-size:112px;font-weight:500;letter-spacing:-.05em;line-height:.98;text-wrap:balance}.tk p{font-size:35px;line-height:1.3;letter-spacing:-.015em;margin-top:30px;color:rgba(255,255,255,.86);max-width:19em}.tk h1 span{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .06em .14em 0;margin:0 .13em -.14em 0}.tk h1 span i{display:inline-block;font-style:normal}
+#ak{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;opacity:0}#ak svg{width:150px;height:150px;fill:#fff}#ak b{font-size:150px;font-weight:500;letter-spacing:.1em;line-height:1;margin:34px 0 0 .1em}#ak p{font-size:38px;letter-spacing:-.015em;margin-top:30px;color:rgba(255,255,255,.9)}#ak u{text-decoration:none;font-size:32px;margin-top:44px;font-weight:500}
+#nt{position:absolute;left:130px;bottom:58px;font-size:24px;color:rgba(255,255,255,.78)}#lg{position:absolute;left:130px;top:62px;font-size:28px;font-weight:500;letter-spacing:.18em}
+</style></head><body><div id="pg"><div id="kn"></div><div id="lg">ZENTRA</div>
+<div class="tk" data-a="1.1" data-z="3.0"><h1>Your pulse, understood</h1><p>One app for your smartwatch and your daily rhythm.</p></div>
+<div class="tk" data-a="3.15" data-z="5.55"><h1>Live from your watch</h1><p>Heart rate follows you on every screen.</p></div>
+<div class="tk" data-a="5.7" data-z="8.1"><h1>Always shows why</h1><p>Each signal’s share of the score is in plain sight.</p></div>
+<div class="tk" data-a="8.25" data-z="10.3"><h1>Explore and play</h1><p>8,096 herbal records, risk screening and games.</p></div>
+<div class="tk" data-a="10.4" data-z="12.05"><h1>Thirteen homelands</h1><p>Houses, dress and motifs of Indonesia, from morning to night.</p></div>
+<div id="hps"></div><div id="nt">Interface mockup with sample data</div>
+<div id="ak"><svg viewBox="-50 -50 100 100"><g><path id="kp" d="M9 0C16-15 37-15 46 0 37 15 16 15 9 0Z" transform="rotate(45)"/><use href="#kp" transform="rotate(90)"/><use href="#kp" transform="rotate(180)"/><use href="#kp" transform="rotate(270)"/></g><circle r="4.6" fill="#ffc46b"/></svg><b>ZENTRA</b><p>Early heart and metabolic awareness for young people</p><u>zentra-id.web.app</u></div></div>
+<script>
+const $=s=>document.querySelector(s),cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x)),pg=(t,a,b)=>cl((t-a)/(b-a)),ko=x=>1-Math.pow(1-x,4),ks=x=>x<.5?8*x**4:1-Math.pow(-2*x+2,4)/2,L=(a,b,k)=>a+(b-a)*k;
+const ET=['jawa','papua','bali','melayu','minahasa'],JM=['pagi','malam','sore','siang','malam'],Q=(e,i)=>`/?demo&film&lang=en&etno=${e}&jam=${JM[i]}#/`;
+$('#hps').innerHTML=[3,4,1,2,0].map(i=>`<div class="ph" id="p${i}"><iframe src="${Q(ET[i],i)}"></iframe></div>`).join('');
+document.querySelectorAll('.tk h1').forEach(h=>h.innerHTML=h.textContent.split(' ').map(w=>`<span><i>${w}</i></span>`).join(' '));
+const W=i=>$('#p'+i+' iframe').contentWindow,D=()=>W(0).document;
+// kamera ponsel utama: [waktu, x, y, z, rx, ry, rz]
+const K=[[0,250,1150,-300,28,-38,10],[1.25,430,0,60,5,-17,2.2],[2.9,440,-6,90,2,-11,1.2],[3.7,400,190,560,0,-8,.6],[5.35,410,205,600,0,-3,0],[6.15,440,-140,300,2,-13,1],[7.95,440,-170,340,1,-7,.4],[8.7,430,0,90,3,-19,2.4],[10.2,430,0,120,1,-10,1],[10.9,430,0,190,0,-8,.8],[11.9,430,0,190,0,-4,0],[12.75,0,0,-120,0,0,0],[13.5,0,10,-150,0,0,0],[14.1,0,-120,-900,0,0,0]];
+function kam(t){let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1],k=i?ks(pg(t,a[0],b[0])):ko(pg(t,a[0],b[0]));return a.map((v,j)=>L(v,b[j],k))}
+const tr=(e,[,x,y,z,rx,ry,rz],o=1)=>{e.style.transform=`translate3d(${x}px,${y}px,${z}px) rotateX(${rx}deg) rotateY(${ry+.02}deg) rotateZ(${rz}deg)`;e.style.opacity=o};
+let dot=null;function tap(sel,n=0){const d=D(),e=[...d.querySelectorAll(sel)].filter(x=>x.offsetParent)[n];if(!e){console.log('tak ada',sel);return}const r=e.getBoundingClientRect();dot=d.createElement('div');dot.style.cssText=`position:fixed;z-index:99;left:${r.left+r.width/2-29}px;top:${r.top+r.height/2-29}px;width:58px;height:58px;border-radius:50%;background:rgba(255,255,255,.55);box-shadow:0 0 0 2px rgba(255,255,255,.9);pointer-events:none`;dot.t0=T;(e.closest('dialog')||d.body).append(dot);return e}
+let T=0,gul=null;const BU=['bali','sunda','batak','aceh','papua','betawi','dayak','minahasa','bugis','toraja','melayu','dani','jawa'];
+const EV=[[2.75,()=>tap('#nav [data-t=sehat]')],[2.95,()=>W(0).location.hash='#/sehat'],[5.2,()=>tap('#nav [data-t=home]')],[5.4,()=>W(0).location.hash='#/'],[5.85,()=>tap('[data-a=xai]')],[6.05,()=>D().querySelector('[data-a=xai]').click()],[7.85,()=>{const c=D().querySelector('#cl');c&&c.click()}],[8.0,()=>tap('#nav [data-t=jelajah]')],[8.2,()=>W(0).location.hash='#/jelajah'],[8.85,()=>gul=['#s-jelajah',T,1.35,560]],[10.25,()=>{gul=null;W(0).location.hash='#/'}],...BU.map((b,i)=>[10.55+i*.115,()=>W(0).ZT.budaya(b)])];
+window.siap=()=>{[0,1,2,3,4].forEach(i=>W(i).ZT.SN.sim(72));const s=W(0).document.createElement('style');window.PL=BU.map(b=>{const m=new(W(0).Image)();m.src=`/assets/suasana/${b}-pagi.webp`;return m});s.textContent='.lok i{animation-duration:.22s!important}#toast{display:none}:focus-visible{outline:0!important}';D().head.append(s)};
+window.maju=(t,dt)=>{T=t;while(EV.length&&EV[0][0]<=t)EV.shift()[1]();
+ const c=getComputedStyle(D().documentElement),r=document.documentElement.style;for(const v of['--et','--etp'])if(r.getPropertyValue(v)!==c.getPropertyValue(v))r.setProperty(v,c.getPropertyValue(v));
+ $('#kn').style.transform=`translate(${-t*13}px,${-t*7}px) rotate(${t*.35}deg)`;
+ const ak=ks(pg(t,13.35,14));tr($('#p0'),kam(t),1-ak);
+ [[1,-1,-430,-190],[2,1,430,-190],[3,-1,-810,-420],[4,1,810,-420]].forEach(([i,s,x,z])=>{const k=ks(pg(t,12.0+(Math.abs(x)>500?.12:0),12.85+(Math.abs(x)>500?.12:0)));tr($('#p'+i),[0,L(0,x,k),L(0,Math.abs(x)*.03,k)-ak*160,L(-500,z,k)-ak*700,0,-s*L(0,16,k),0],k>.02?(1-ak)*cl(k*4):0)});
+ document.querySelectorAll('.tk').forEach(e=>{const a=+e.dataset.a,z=+e.dataset.z,o=1-pg(t,z-.22,z);e.style.opacity=t<a?0:o;e.style.transform=`translate(0,calc(-50% - ${(1-o)*26}px))`;e.querySelectorAll('h1 i').forEach((w,i)=>w.style.transform=`translateY(${(1-ko(pg(t,a+i*.08,a+.65+i*.08)))*115}%)`);const p=e.querySelector('p'),q=ko(pg(t,a+.32,a+.95));p.style.opacity=q;p.style.transform=`translateY(${(1-q)*22}px)`});
+ $('#ak').style.opacity=pg(t,13.75,14.15);$('#ak').style.transform=`scale(${L(.93,1,ko(pg(t,13.7,14.8)))})`;$('#lg').style.opacity=1-pg(t,13.2,13.5);
+ if(gul){const e=D().querySelector(gul[0]);e.scrollTop=ks(pg(t,gul[1],gul[1]+gul[2]))*gul[3]}
+ if(dot){const k=pg(t,dot.t0,dot.t0+.42);dot.style.transform=`scale(${k<.45?L(1.5,.8,k/.45):L(.8,1.5,(k-.45)/.55)})`;dot.style.opacity=Math.sin(k*Math.PI);if(k>=1){dot.remove();dot=null}}
+ for(const d of[document,...[0,1,2,3,4].map(i=>W(i).document)])for(const a of d.getAnimations()){if(a.w===undefined){a.pause();a.w=+a.currentTime||0}a.w+=dt;const E=a.effect.getComputedTiming().endTime;if(a.w>=E){try{a.finish()}catch{}}else a.currentTime=a.w}
+};
+</script></body></html>
